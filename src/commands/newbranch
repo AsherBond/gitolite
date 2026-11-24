@@ -38,4 +38,4 @@ my $oldref = shift;
 
 _die "you are not authorized" unless can_write($repo, "W", "refs/heads/$newbr");
 
-Gitolite::Common::_system("git", "branch", $newbr, $oldref);
+Gitolite::Common::_system("git", "branch", "--", $newbr, $oldref);
