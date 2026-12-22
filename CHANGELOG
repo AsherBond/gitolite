@@ -1,3 +1,12 @@
+2026-12-22  v3.6.15 two security issues, mainly; see below
+
+                    Issue 1: path traversal bug allowing repos under
+                    "deny-rules" option to become readable.
+
+                    Issue 2: "newbranch" command (not enabled by default)
+                    allows deleting a branch that the permissions system
+                    should not allow you to.
+
 2026-08-08  v3.6.15 only one major change:
 
                     allow passing permission and ref to stdin using `access` in batch mode
