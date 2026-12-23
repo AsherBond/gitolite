@@ -251,9 +251,14 @@ sub sanity {
 
     _die "invalid repo '$repo'" if not( $repo and $repo =~ $patt );
     _die "'$repo' ends with a '/'"  if $repo =~ m(/$);
-    _die "'$repo' contains '..'"    if $repo =~ $REPONAME_PATT and $repo =~ m(\.\.);
-    _die "'$repo' contains '.git/'" if $repo =~ $REPONAME_PATT and $repo =~ m(\.git/);
+    _die "'$repo' contains '//'"    if $repo =~ m(//);
     _die "'$repo' ends with '.git'" if $repo =~ m(\.git$);
+    if ($repo =~ $REPONAME_PATT) {
+        _die "'$repo' contains '..'"    if $repo =~ m(\.\.);
+        _die "'$repo' contains '/.'"    if $repo =~ m(/\.);
+        _die "'$repo' ends with '.'"    if $repo =~ m(\.$);
+        _die "'$repo' contains '.git/'" if $repo =~ m(\.git/);
+    }
 }
 
 sub repo_missing {
